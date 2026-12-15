@@ -1,0 +1,146 @@
+@media (max-width: 1024px) {
+    .grid--4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid--3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat:nth-child(2) {
+        border-right: 0;
+    }
+
+    .stat:nth-child(-n + 2) {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .case {
+        grid-template-columns: 1fr;
+    }
+
+    .case .project__media {
+        min-height: 260px;
+    }
+}
+
+@media (max-width: 880px) {
+    :root {
+        --nav-h: 68px;
+    }
+
+    .burger {
+        display: block;
+    }
+
+    .navbar__actions .btn {
+        display: none;
+    }
+
+    .nav {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.5rem;
+        background: var(--bg);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-12px);
+        transition: opacity 0.4s var(--ease), transform 0.5s var(--ease), visibility 0.4s;
+    }
+
+    .nav.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .nav a {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 500;
+        color: var(--heading);
+    }
+
+    .nav a::after {
+        display: none;
+    }
+
+    .navbar.menu-open {
+        background: var(--bg);
+    }
+
+    .hero {
+        min-height: auto;
+        padding-bottom: var(--sp-7);
+    }
+
+    .hero__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portrait-wrap {
+        max-width: 340px;
+        order: -1;
+        margin-bottom: var(--sp-3);
+    }
+
+    .badge--a {
+        left: -4%;
+    }
+
+    .badge--b {
+        right: -2%;
+    }
+
+    .scroll-hint {
+        display: none;
+    }
+
+    .split {
+        grid-template-columns: 1fr;
+    }
+
+    .footer__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer__about {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .grid--2,
+    .grid--3,
+    .grid--4 {
+        grid-template-columns: 1fr;
+    }
+
+    .form__row {
+        grid-template-columns: 1fr;
+    }
+
+    .case__facts {
+        grid-template-columns: 1fr;
+    }
+
+    .hero__cta .btn {
+        flex: 1 1 100%;
+    }
+
+    .brand span {
+        font-size: 1rem;
+    }
+
+    .badge {
+        padding: 0.6rem 0.8rem;
+    }
+}

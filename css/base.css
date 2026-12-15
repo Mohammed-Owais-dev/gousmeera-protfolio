@@ -1,0 +1,269 @@
+/* Base typography, buttons, utilities, reveal animations */
+
+body {
+    font-family: var(--font-body);
+    font-size: var(--fs-400);
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.4s var(--ease), color 0.4s var(--ease);
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--heading);
+}
+
+h2 {
+    font-size: var(--fs-800);
+}
+
+h3 {
+    font-size: var(--fs-600);
+    letter-spacing: -0.01em;
+}
+
+p {
+    color: var(--text-soft);
+}
+
+em {
+    font-style: italic;
+    color: var(--accent);
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--navy-950);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: 8px;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius-sm);
+    z-index: 200;
+}
+
+.skip-link:focus {
+    left: 8px;
+}
+
+/* Eyebrow label */
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: var(--fs-300);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+}
+
+.eyebrow::before {
+    content: "";
+    width: 36px;
+    height: 1px;
+    background: currentColor;
+}
+
+/* Buttons */
+.btn {
+    --pad-y: 0.95rem;
+    --pad-x: 1.7rem;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: var(--pad-y) var(--pad-x);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease),
+        background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+
+.btn svg {
+    width: 18px;
+    height: 18px;
+    transition: transform var(--t-fast) var(--ease);
+}
+
+.btn:hover svg {
+    transform: translateX(4px);
+}
+
+.btn--primary {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    box-shadow: var(--shadow-md);
+}
+
+.btn--primary:hover {
+    background: var(--btn-bg-hover);
+    transform: translateY(-2px);
+}
+
+.btn--ghost {
+    border-color: var(--line);
+    color: var(--heading);
+    background: transparent;
+}
+
+.btn--ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    transform: translateY(-2px);
+}
+
+.btn--gold {
+    background: var(--gold-500);
+    color: var(--navy-950);
+    box-shadow: var(--shadow-md);
+}
+
+.btn--gold:hover {
+    background: var(--gold-400);
+    transform: translateY(-2px);
+}
+
+.btn--sm {
+    --pad-y: 0.6rem;
+    --pad-x: 1.2rem;
+    font-size: 0.88rem;
+}
+
+/* Chips / tags */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tag {
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-soft);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    transition: color var(--t-fast), border-color var(--t-fast);
+}
+
+.tag:hover {
+    color: var(--accent-ink);
+    border-color: var(--accent);
+}
+
+/* Text link with arrow */
+.link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: var(--heading);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.2rem;
+    transition: color var(--t-fast), border-color var(--t-fast);
+}
+
+.link-arrow svg {
+    width: 18px;
+    height: 18px;
+    transition: transform var(--t-fast) var(--ease);
+}
+
+.link-arrow:hover {
+    color: var(--accent-ink);
+    border-color: var(--accent);
+}
+
+.link-arrow:hover svg {
+    transform: translateX(4px);
+}
+
+/* Spacing utilities */
+.mt-2 { margin-top: var(--sp-2); }
+.mt-3 { margin-top: var(--sp-3); }
+.mt-4 { margin-top: var(--sp-4); }
+
+/* Scroll progress bar (width driven by main.js) */
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 300;
+    background: linear-gradient(90deg, var(--gold-500), var(--gold-400));
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+
+/* Reveal on scroll. Uses a backwards-filled animation so hover transforms still work afterwards. */
+.js .reveal {
+    opacity: 0;
+}
+
+.js .reveal.is-visible {
+    opacity: 1;
+    animation: rise 0.9s var(--ease) var(--d, 0s) backwards;
+}
+
+.js .reveal--right.is-visible {
+    animation-name: rise-left;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+}
+
+@keyframes rise-left {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js .reveal,
+    .js .reveal.is-visible {
+        opacity: 1;
+        animation: none;
+    }
+
+    .js .hero__title .line>span {
+        transform: none;
+    }
+}
