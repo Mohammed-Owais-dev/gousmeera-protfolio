@@ -11,17 +11,6 @@ window.PROJECTS = [
     image: "",
     art: "WC",
     soon: false
-  },
-  {
-    id: "samples",
-    title: "Accounting Work Samples",
-    meta: "In progress",
-    summary:
-      "Anonymised Excel templates for GST / TDS tracking, bank reconciliation and trial balance. Being prepared for this page.",
-    tags: ["Excel", "GST & TDS", "Reconciliation"],
-    image: "",
-    art: "Σ",
-    soon: true
   }
 ];
 
