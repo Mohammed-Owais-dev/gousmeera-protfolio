@@ -46,11 +46,11 @@
     window.addEventListener("resize", function () { if (window.innerWidth > 880) setMenu(false); });
   }
 
-  /* Active nav link */
-  var file = (location.pathname.split("/").pop() || "index").replace(".html", "") || "index";
+  /* Active nav link (clean URLs: "/", "/about", ...) */
+  function slug(p) { return (p || "").replace(/^\/+|\/+$/g, "").replace(/\.html$/, "") || "index"; }
+  var here = slug(location.pathname);
   $$(".nav a").forEach(function (a) {
-    var target = (a.getAttribute("href") || "").replace(".html", "").replace("./", "");
-    if (target === file || (file === "" && target === "index")) a.classList.add("active");
+    a.classList.toggle("active", slug(a.getAttribute("href")) === here);
   });
 
   /* Footer year */
